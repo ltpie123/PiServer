@@ -11,10 +11,9 @@
   };
 
   # Enable OpenGL
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
-    driSupport = true;
-    driSupport32Bit = true;
+    enable32Bit = true;
   };
 
   # Enable CUDA for GPU computing
@@ -55,7 +54,7 @@
   # Hardware packages
   environment.systemPackages = with pkgs; [
     # GPU monitoring (generic)
-    nvtop
+    nvtopPackages.full
     
     # CPU monitoring
     cpufrequtils

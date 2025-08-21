@@ -8,7 +8,7 @@
     desktopManager.xfce.enable = true;
     
     # Enable touchpad support if needed
-    libinput.enable = true;
+    # Note: libinput.enable moved to services.libinput.enable in NixOS 24.11
     
     # Configure X11 settings
     xkb.layout = "us";
@@ -25,6 +25,9 @@
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
+  
+  # Enable libinput for touchpad support
+  services.libinput.enable = true;
 
   # Desktop packages - simplified configuration
   # Note: Package exclusions can be configured later if needed
@@ -32,10 +35,10 @@
   # Additional desktop applications
   environment.systemPackages = with pkgs; [
     # File manager
-    dolphin
+    xfce.thunar
     
     # Terminal
-    alacritty
+    xfce.xfce4-terminal
     
     # Browser
     firefox
@@ -48,20 +51,20 @@
     htop
     
     # Archive tools
-    ark
+    file-roller
     p7zip
     
     # Image viewer
-    gwenview
+    xfce.ristretto
     
     # Text editor
-    kate
+    xfce.mousepad
     
     # Calculator
-    kcalc
+    speedcrunch
     
     # Screenshot tool
-    spectacle
+    xfce.xfce4-screenshooter
   ];
 
   # Enable power management

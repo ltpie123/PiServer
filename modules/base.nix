@@ -48,9 +48,8 @@
   time.timeZone = "America/New_York"; # Change to your timezone
   i18n.defaultLocale = "en_US.UTF-8";
   
-  # Enable sound
-  sound.enable = true;
-  hardware.pulseaudio.enable = true;
+  # Enable sound (using PipeWire by default in NixOS 24.11)
+  # Note: sound.enable is deprecated, PipeWire is enabled by default
 
   # System optimization
   powerManagement.cpuFreqGovernor = "performance";
@@ -62,5 +61,5 @@
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It's perfectly fine and recommended to leave
   # this value at the release version of the first install of this system.
-  system.stateVersion = "23.11"; # Did you read the comment?
+  system.stateVersion = "24.11"; # Did you read the comment?
 } 

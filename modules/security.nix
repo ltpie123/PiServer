@@ -69,7 +69,7 @@
     
     # PAM configuration
     pam = {
-      enableSSHAgentAuth = true;
+      sshAgentAuth.enable = true;
       enableOTPW = false;
       
       services = {
